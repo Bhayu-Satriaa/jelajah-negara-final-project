@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>ERD JelajahNegara</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap">
+<style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+        width: 1400px;
+        height: 820px;
+        background: #f6f1e7;
+        color: #1b1f1a;
+        font-family: 'Archivo', 'Segoe UI', sans-serif;
+        position: relative;
+        overflow: hidden;
+    }
+    .board { position: absolute; inset: 0; }
+    .head { position: absolute; left: 60px; top: 40px; }
+    .eyebrow {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+        color: #c94a1e; margin: 0 0 6px;
+    }
+    h1 {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 40px; font-weight: 600; letter-spacing: -0.03em;
+        line-height: 1; margin: 0;
+    }
+    .sub { margin: 8px 0 0; color: #5f5b50; font-size: 14px; }
+    .meta {
+        position: absolute; right: 60px; top: 54px; text-align: right;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+        color: #5f5b50; line-height: 1.8;
+    }
+    .box {
+        position: absolute;
+        width: 260px;
+        background: #fffdf8;
+        border: 1px solid #1b1f1a;
+        border-radius: 2px;
+    }
+    .box .name {
+        display: flex; align-items: baseline; justify-content: space-between;
+        padding: 12px 14px;
+        border-bottom: 1px solid #1b1f1a;
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 21px; font-weight: 600; letter-spacing: -0.02em;
+    }
+    .box .name span {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 10px; font-weight: 400; letter-spacing: 0.1em;
+        text-transform: uppercase; color: #c94a1e;
+    }
+    .cols { padding: 8px 0; }
+    .col {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 4px 14px;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 12px; line-height: 1.4;
+        color: #1b1f1a;
+    }
+    .col .k {
+        font-size: 9px; letter-spacing: 0.08em; color: #5f5b50;
+        border: 1px solid #d8d0c0; padding: 0 4px; border-radius: 2px;
+        margin-left: 6px;
+    }
+    .col .k.pk { color: #c94a1e; border-color: #c94a1e; }
+    .col .k.fk { color: #1f6b45; border-color: #1f6b45; }
+    .col .k.uq { color: #8a5a10; border-color: #8a5a10; }
+    .legend {
+        position: absolute; left: 60px; bottom: 44px;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 11px; letter-spacing: 0.06em; color: #5f5b50;
+    }
+    .legend b { color: #1b1f1a; font-weight: 500; }
+    .rel {
+        position: absolute; right: 60px; bottom: 44px;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 11px; letter-spacing: 0.06em; color: #5f5b50;
+        text-align: right; line-height: 1.8;
+    }
+    svg { position: absolute; inset: 0; width: 1400px; height: 820px; }
+</style>
+</head>
+<body>
+<div class="board">
+    <div class="head">
+        <p class="eyebrow">Proyek Akhir Pemrograman Web Lanjut</p>
+        <h1>ERD JelajahNegara</h1>
+        <p class="sub">REST Countries → database lokal → API sendiri</p>
+    </div>
+    <div class="meta">
+        4 tabel · 3 foreign key<br>
+        MySQL · Laravel 12
+    </div>
+
+    <svg viewBox="0 0 1400 820" xmlns="http://www.w3.org/2000/svg">
+        <!-- users (1) -> daftar (N) -->
+        <path d="M 320 230 H 400" stroke="#1b1f1a" stroke-width="1.5" fill="none"/>
+        <circle cx="320" cy="230" r="3" fill="#c94a1e"/>
+        <circle cx="400" cy="230" r="3" fill="#1f6b45"/>
+        <text x="330" y="220" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#5f5b50">1</text>
+        <text x="384" y="220" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#5f5b50">N</text>
+
+        <!-- daftar (1) -> negara (N) -->
+        <path d="M 680 230 H 760" stroke="#1b1f1a" stroke-width="1.5" fill="none"/>
+        <circle cx="680" cy="230" r="3" fill="#c94a1e"/>
+        <circle cx="760" cy="230" r="3" fill="#1f6b45"/>
+        <text x="690" y="220" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#5f5b50">1</text>
+        <text x="744" y="220" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#5f5b50">N</text>
+
+        <!-- negara (1) -> kunjungan (N) -->
+        <path d="M 1100 300 H 1150" stroke="#1b1f1a" stroke-width="1.5" fill="none"/>
+        <circle cx="1100" cy="300" r="3" fill="#c94a1e"/>
+        <circle cx="1150" cy="300" r="3" fill="#1f6b45"/>
+        <text x="1110" y="290" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#5f5b50">1</text>
+        <text x="1134" y="290" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#5f5b50">N</text>
+    </svg>
+
+    <!-- users -->
+    <div class="box" style="left:60px; top:160px;">
+        <div class="name">users <span>akun</span></div>
+        <div class="cols">
+            <div class="col"><span>id</span><span class="k pk">PK</span></div>
+            <div class="col"><span>name</span></div>
+            <div class="col"><span>email</span><span class="k uq">UQ</span></div>
+            <div class="col"><span>password</span></div>
+            <div class="col"><span>role</span></div>
+            <div class="col"><span>created_at</span></div>
+            <div class="col"><span>updated_at</span></div>
+        </div>
+    </div>
+
+    <!-- daftar -->
+    <div class="box" style="left:400px; top:160px; width:280px;">
+        <div class="name">daftar <span>daftar perjalanan</span></div>
+        <div class="cols">
+            <div class="col"><span>id</span><span class="k pk">PK</span></div>
+            <div class="col"><span>user_id</span><span class="k fk">FK</span></div>
+            <div class="col"><span>nama_daftar</span></div>
+            <div class="col"><span>deskripsi</span></div>
+            <div class="col"><span>created_at</span></div>
+            <div class="col"><span>updated_at</span></div>
+        </div>
+    </div>
+
+    <!-- negara -->
+    <div class="box" style="left:760px; top:90px; width:340px;">
+        <div class="name">negara <span>hasil API</span></div>
+        <div class="cols">
+            <div class="col"><span>id</span><span class="k pk">PK</span></div>
+            <div class="col"><span>daftar_id</span><span class="k fk">FK</span></div>
+            <div class="col"><span>kode</span></div>
+            <div class="col"><span>nama</span></div>
+            <div class="col"><span>ibu_kota</span></div>
+            <div class="col"><span>bendera</span></div>
+            <div class="col"><span>region</span></div>
+            <div class="col"><span>populasi</span></div>
+            <div class="col"><span>mata_uang</span></div>
+            <div class="col"><span>status</span></div>
+            <div class="col"><span>catatan</span></div>
+            <div class="col"><span>foto</span></div>
+            <div class="col"><span>created_at</span></div>
+            <div class="col"><span>updated_at</span></div>
+        </div>
+    </div>
+
+    <!-- kunjungan -->
+    <div class="box" style="left:1150px; top:170px; width:210px;">
+        <div class="name">kunjungan <span>jurnal</span></div>
+        <div class="cols">
+            <div class="col"><span>id</span><span class="k pk">PK</span></div>
+            <div class="col"><span>negara_id</span><span class="k fk">FK</span></div>
+            <div class="col"><span>tanggal</span></div>
+            <div class="col"><span>rating</span></div>
+            <div class="col"><span>catatan</span></div>
+            <div class="col"><span>created_at</span></div>
+            <div class="col"><span>updated_at</span></div>
+        </div>
+    </div>
+
+    <div class="legend">
+        <b>PK</b> primary key &nbsp;·&nbsp; <b>FK</b> foreign key &nbsp;·&nbsp; <b>UQ</b> unique &nbsp;·&nbsp; <b>1 : N</b> one to many
+    </div>
+    <div class="rel">
+        users 1 — N daftar<br>
+        daftar 1 — N negara<br>
+        negara 1 — N kunjungan
+    </div>
+</div>
+</body>
+</html>

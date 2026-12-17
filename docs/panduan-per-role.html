@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Panduan Fitur Per Role — JelajahNegara</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap">
+<style>
+    @page {
+        size: A4;
+        margin: 16mm 15mm 16mm 15mm;
+    }
+
+    :root {
+        --paper: #f6f1e7;
+        --surface: #fffdf8;
+        --ink: #1b1f1a;
+        --soft: #4a4f46;
+        --muted: #6f7368;
+        --line: #d8d0c0;
+        --accent: #c94a1e;
+        --ok: #1f6b45;
+        --warn: #8a5a10;
+        --mono: ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        color: var(--ink);
+        font-family: 'Archivo', 'Segoe UI', sans-serif;
+        font-size: 10.2pt;
+        line-height: 1.55;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .page-break { page-break-before: always; }
+    .avoid-break { page-break-inside: avoid; }
+
+    /* Cover */
+    .cover {
+        height: 262mm;
+        background: var(--paper);
+        margin: -16mm -15mm 0 -15mm;
+        padding: 24mm 20mm 18mm 20mm;
+        position: relative;
+        page-break-after: always;
+    }
+    .cover .top-rule {
+        width: 64px; height: 6px; background: var(--accent); margin-bottom: 18mm;
+    }
+    .cover .eyebrow {
+        font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em;
+        text-transform: uppercase; color: var(--accent); margin: 0 0 10px;
+    }
+    .cover h1 {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 58px; font-weight: 600; line-height: 0.98;
+        letter-spacing: -0.035em; margin: 0 0 18px; max-width: 12ch;
+    }
+    .cover .sub {
+        font-size: 15px; line-height: 1.55; color: var(--soft);
+        max-width: 52ch; margin: 0 0 26mm;
+    }
+    .cover .meta-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px;
+        border-top: 1px solid var(--ink); padding-top: 18px; max-width: 150mm;
+    }
+    .cover .meta-label {
+        display: block; font-family: var(--mono); font-size: 9px;
+        letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+        margin-bottom: 4px;
+    }
+    .cover .meta-value { font-size: 12px; font-weight: 500; }
+    .cover .foot {
+        position: absolute; left: 20mm; right: 20mm; bottom: 14mm;
+        border-top: 1px solid var(--line); padding-top: 8px;
+        font-family: var(--mono); font-size: 9px; letter-spacing: 0.06em;
+        color: var(--muted); display: flex; justify-content: space-between;
+    }
+
+    /* Typography inside document */
+    .doc-head {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 12px; margin-bottom: 18px;
+    }
+    .doc-head .eyebrow {
+        font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--accent); margin: 0 0 5px;
+    }
+    h2.chapter {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 32px; font-weight: 600; line-height: 1.04;
+        letter-spacing: -0.03em; margin: 0;
+    }
+    h3 {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 17px; font-weight: 600; letter-spacing: -0.015em;
+        margin: 20px 0 7px;
+    }
+    h4 {
+        font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+        text-transform: uppercase; margin: 15px 0 5px; color: var(--soft);
+    }
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 0 0 12px; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+    strong { font-weight: 600; }
+    code.inline {
+        font-family: var(--mono); font-size: 8.6pt;
+        background: var(--paper); border: 1px solid var(--line);
+        padding: 1px 4px; border-radius: 2px;
+    }
+
+    .lead {
+        font-size: 11.5pt; color: var(--soft); line-height: 1.6;
+        margin: 10px 0 16px;
+    }
+
+    /* Role header band */
+    .role-head {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        padding: 16px 18px;
+        margin-bottom: 16px;
+    }
+    .role-head .role-no {
+        font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--accent); margin: 0 0 4px;
+    }
+    .role-head h2 {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 27px; font-weight: 600; letter-spacing: -0.025em;
+        line-height: 1.02; margin: 0 0 12px;
+    }
+    .facts {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px; border-top: 1px solid var(--line); padding-top: 10px;
+    }
+    .facts .k {
+        display: block; font-family: var(--mono); font-size: 8px;
+        letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+        margin-bottom: 2px;
+    }
+    .facts .v { font-size: 9.5px; line-height: 1.4; }
+
+    /* Tables */
+    table {
+        width: 100%; border-collapse: collapse; font-size: 9.3pt;
+        margin: 8px 0 14px;
+    }
+    th {
+        text-align: left; font-family: var(--mono); font-size: 8px;
+        text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500;
+        color: var(--muted); border-bottom: 1px solid var(--ink);
+        padding: 7px 8px 6px 0;
+    }
+    td {
+        border-bottom: 1px solid var(--line);
+        padding: 7px 8px 7px 0; vertical-align: top;
+    }
+    td.mono, th.mono { font-family: var(--mono); font-size: 8.2pt; letter-spacing: 0.02em; }
+
+    /* Code blocks */
+    pre {
+        font-family: var(--mono);
+        font-size: 8.1pt;
+        line-height: 1.5;
+        background: #1b1f1a;
+        color: #f6f1e7;
+        padding: 11px 13px;
+        border-radius: 2px;
+        margin: 6px 0 14px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        page-break-inside: avoid;
+    }
+    pre .c { color: #9aa38f; }
+    pre .k { color: #f0a07f; }
+    pre .s { color: #cfe3a8; }
+    .file-tag {
+        display: inline-block; font-family: var(--mono); font-size: 8px;
+        letter-spacing: 0.05em; background: var(--paper);
+        border: 1px solid var(--line); padding: 2px 6px;
+        border-radius: 2px; margin-bottom: 4px; color: var(--soft);
+    }
+
+    /* Callouts */
+    .callout {
+        border-left: 3px solid var(--accent);
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 10px 13px; margin: 12px 0;
+        font-size: 9.5pt;
+        page-break-inside: avoid;
+    }
+    .callout.ok { border-left-color: var(--ok); }
+    .callout.warn { border-left-color: var(--warn); }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout .t {
+        font-family: var(--mono); font-size: 8px; letter-spacing: 0.12em;
+        text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 3px;
+    }
+    .callout.ok .t { color: var(--ok); }
+    .callout.warn .t { color: var(--warn); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+    .step {
+        display: grid; grid-template-columns: 28px 1fr; gap: 10px;
+        margin-bottom: 10px;
+    }
+    .step .n {
+        font-family: var(--mono); font-size: 9px; color: var(--accent);
+        padding-top: 2px;
+    }
+    .step .body p { margin-bottom: 6px; }
+    .step .body h4 { margin-top: 0; }
+
+    .check-list { list-style: none; padding-left: 0; }
+    .check-list li { padding-left: 18px; position: relative; margin-bottom: 5px; }
+    .check-list li::before {
+        content: ''; position: absolute; left: 2px; top: 7px;
+        width: 6px; height: 6px; border-radius: 50%; background: var(--ok);
+    }
+
+    .qa { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 6px; }
+    .qa p { margin-bottom: 7px; }
+    .qa .q { font-weight: 600; }
+    .qa .a { color: var(--soft); }
+
+    .arch {
+        display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px; margin: 14px 0 18px;
+    }
+    .arch .node {
+        border: 1px solid var(--ink); background: var(--surface);
+        padding: 10px 10px 12px; min-height: 86px;
+    }
+    .arch .node .n {
+        font-family: var(--mono); font-size: 8px; letter-spacing: 0.1em;
+        color: var(--accent); text-transform: uppercase; display: block; margin-bottom: 5px;
+    }
+    .arch .node .name { font-family: 'Fraunces', Georgia, serif; font-size: 15px; font-weight: 600; line-height: 1.1; margin-bottom: 4px; }
+    .arch .node .d { font-size: 8.5pt; color: var(--soft); line-height: 1.35; }
+
+    .figure {
+        border: 1px solid var(--line); background: var(--surface);
+        padding: 8px; margin: 10px 0 16px; page-break-inside: avoid;
+    }
+    .figure img { width: 100%; display: block; }
+    .figure .caption {
+        font-family: var(--mono); font-size: 8px; letter-spacing: 0.06em;
+        color: var(--muted); padding-top: 6px;
+    }
+
+    .toc { margin-top: 10px; }
+    .toc-row {
+        display: grid; grid-template-columns: 34px 1fr 70px; gap: 10px;
+        padding: 9px 0; border-bottom: 1px solid var(--line); align-items: baseline;
+    }
+    .toc-row .n { font-family: var(--mono); font-size: 9px; color: var(--accent); }
+    .toc-row .t { font-family: 'Fraunces', Georgia, serif; font-size: 15px; font-weight: 600; line-height: 1.2; }
+    .toc-row .p { font-family: var(--mono); font-size: 8px; color: var(--muted); text-align: right; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .small { font-size: 9pt; color: var(--soft); }
+    .mono-small { font-family: var(--mono); font-size: 8.4pt; letter-spacing: 0.02em; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+    <div class="top-rule"></div>
+    <p class="eyebrow">Proyek Akhir · Pemrograman Web Lanjut · K43PWL</p>
+    <h1>Panduan Fitur Per Role</h1>
+    <p class="sub">
+        Cara membangun JelajahNegara dari nol, dibagi per peran: apa yang dikerjakan,
+        file mana yang dipegang, kode kuncinya, cara menguji, dan apa yang harus bisa dijelaskan saat presentasi.
+    </p>
+
+    <div class="meta-grid">
+        <div>
+            <span class="meta-label">Aplikasi</span>
+            <span class="meta-value">JelajahNegara — Laravel 12</span>
+        </div>
+        <div>
+            <span class="meta-label">API Publik</span>
+            <span class="meta-value">REST Countries v5 (Guzzle)</span>
+        </div>
+        <div>
+            <span class="meta-label">Database</span>
+            <span class="meta-value">MySQL · 4 tabel · 3 foreign key</span>
+        </div>
+        <div>
+            <span class="meta-label">Peran</span>
+            <span class="meta-value">6 peran · 5–6 anggota</span>
+        </div>
+        <div>
+            <span class="meta-label">Durasi</span>
+            <span class="meta-value">7 hari kalender</span>
+        </div>
+        <div>
+            <span class="meta-label">Presentasi</span>
+            <span class="meta-value">Pertemuan 15 · 25 menit/kelompok</span>
+        </div>
+    </div>
+
+    <div class="foot">
+        <span>JelajahNegara · TRPL Politani Samarinda</span>
+        <span>Panduan implementasi per peran</span>
+    </div>
+</section>
+
+<!-- ============ DAFTAR ISI ============ -->
+<section>
+    <div class="doc-head">
+        <p class="eyebrow">Daftar Isi</p>
+        <h2 class="chapter">Isi Panduan</h2>
+    </div>
+
+    <div class="toc">
+        <div class="toc-row"><span class="n">00</span><span class="t">Ringkasan Proyek &amp; Pembagian Peran</span><span class="p">Halaman 2</span></div>
+        <div class="toc-row"><span class="n">01</span><span class="t">Ketua / Integrator</span><span class="p">Peran 1</span></div>
+        <div class="toc-row"><span class="n">02</span><span class="t">Database</span><span class="p">Peran 2</span></div>
+        <div class="toc-row"><span class="n">03</span><span class="t">Integrasi API</span><span class="p">Peran 3</span></div>
+        <div class="toc-row"><span class="n">04</span><span class="t">CRUD &amp; Validasi</span><span class="p">Peran 4</span></div>
+        <div class="toc-row"><span class="n">05</span><span class="t">Keamanan</span><span class="p">Peran 5</span></div>
+        <div class="toc-row"><span class="n">06</span><span class="t">File &amp; API Sendiri</span><span class="p">Peran 6</span></div>
+        <div class="toc-row"><span class="n">07</span><span class="t">Lampiran: Checklist, Perintah &amp; Troubleshooting</span><span class="p">Lampiran</span></div>
+    </div>
+
+    <h3>Cara memakai panduan ini</h3>
+    <ul>
+        <li>Setiap bab peran punya urutan yang sama: <strong>tanggung jawab → file → langkah bikin → kode kunci → cara uji → siap ditanya</strong>.</li>
+        <li>Kode di panduan adalah potongan kunci dari proyek nyata di folder <code class="inline">jelajah-negara/</code>. Path file lengkap selalu dicantumkan.</li>
+        <li>Saat presentasi, dosen bisa menunjuk anggota acak dan minta perubahan kecil. Bagian “Siap Ditanya” menyiapkan jawaban singkatnya.</li>
+        <li>Kalau ada perbedaan antara panduan dan kode di laptop, <strong>kode di laptop yang benar</strong>; panduan ini mengikuti implementasi terakhir.</li>
+    </ul>
+
+    <div class="callout">
+        <span class="t">Aturan main proyek</span>
+        <p>Satu API publik per kelompok (REST Countries), wajib Guzzle di Service class, data disimpan ke database lokal,
+        lalu dibuka kembali lewat API sendiri. Tampilan wajib layout Blade + partial. Semua halaman olah data wajib login.</p>
+    </div>
+</section>
+
+<!-- ============ RINGKASAN ============ -->
+<section class="page-break">
+    <div class="doc-head">
+        <p class="eyebrow">00 · Ringkasan</p>
+        <h2 class="chapter">Proyek &amp; Pembagian Peran</h2>
+    </div>
+
+    <p class="lead">
+        JelajahNegara adalah aplikasi catatan perjalanan: pengguna mencari negara di REST Countries,
+        menyimpannya ke daftar perjalanan, mengisi catatan/status/foto, lalu mencatat kunjungan dengan rating.
+        Admin dapat melihat seluruh pengguna dan daftar.
+    </p>
+
+    <h3>Alur data</h3>
+    <div class="arch">
+        <div class="node">
+            <span class="n">01 · Pengguna</span>
+            <div class="name">Browser</div>
+            <div class="d">Buka halaman web lewat route <code class="inline">web.php</code> dan endpoint JSON lewat <code class="inline">api.php</code>.</div>
+        </div>
+        <div class="node">
+            <span class="n">02 · Laravel</span>
+            <div class="name">Controller</div>
+            <div class="d">Menerima request, validasi, memanggil Service atau Model, mengembalikan view/JSON.</div>
+        </div>
+        <div class="node">
+            <span class="n">03 · Service</span>
+            <div class="name">Guzzle</div>
+            <div class="d"><code class="inline">CountryService</code> memanggil REST Countries dengan timeout, try/catch, dan cache.</div>
+        </div>
+        <div class="node">
+            <span class="n">04 · Database</span>
+            <div class="name">MySQL</div>
+            <div class="d">Tabel <code class="inline">users</code>, <code class="inline">daftar</code>, <code class="inline">negara</code>, <code class="inline">kunjungan</code> menyimpan data pilihan pengguna.</div>
+        </div>
+        <div class="node">
+            <span class="n">05 · API Sendiri</span>
+            <div class="name">JSON</div>
+            <div class="d"><code class="inline">GET /api/negara</code> dan <code class="inline">/api/negara/{id}</code> memakai API Resource.</div>
+        </div>
+    </div>
+
+    <div class="figure">
+        <img src="erd.png" alt="ERD JelajahNegara">
+        <div class="caption">ERD: 4 tabel, 3 foreign key — users 1—N daftar 1—N negara 1—N kunjungan. Sumber: docs/erd.png</div>
+    </div>
+
+    <h3>Pembagian peran</h3>
+    <table>
+        <tr><th style="width:22%">Peran</th><th>Tanggung jawab utama</th><th style="width:18%">File kunci</th><th style="width:12%">Materi</th></tr>
+        <tr><td><strong>Ketua / Integrator</strong></td><td>Proyek Laravel, layout Blade, navbar partial, gabung kode, laptop demo</td><td class="mono">layouts/app, partials/navbar, web.php</td><td>P1–P3</td></tr>
+        <tr><td><strong>Database</strong></td><td>ERD, migration, Model, relasi, seeder data + akun uji</td><td class="mono">database/migrations, Models, seeders</td><td>P4–P5</td></tr>
+        <tr><td><strong>Integrasi API</strong></td><td>Service Guzzle, config/.env, halaman cari, alur simpan API ke database</td><td class="mono">CountryService, config/services.php</td><td>P13</td></tr>
+        <tr><td><strong>CRUD &amp; Validasi</strong></td><td>CRUD 3 entitas, validasi Bahasa Indonesia, flash, old(), konfirmasi hapus</td><td class="mono">Daftar/Negara/KunjunganController</td><td>P6–P7</td></tr>
+        <tr><td><strong>Keamanan</strong></td><td>Login, register, logout, role, middleware, Gate, halaman 403</td><td class="mono">AuthController, CheckRole, AppServiceProvider</td><td>P9–P10</td></tr>
+        <tr><td><strong>File &amp; API Sendiri</strong></td><td>Upload foto, endpoint JSON + API Resource, README</td><td class="mono">NegaraController, Api/NegaraController, NegaraResource</td><td>P11–P12</td></tr>
+    </table>
+
+    <div class="callout ok">
+        <span class="t">Urutan pengerjaan yang disarankan</span>
+        <p>Ketua bikin proyek &amp; layout → Database bikin migration, model, seeder → Integrasi API bikin Service &amp; halaman cari →
+        CRUD melengkapi form &amp; validasi → Keamanan pasang auth, role, Gate → File &amp; API sendiri pasang upload dan endpoint JSON → Ketua gabung &amp; uji.</p>
+    </div>
+</section>
+
+<!-- ============ PERAN 1: KETUA ============ -->
+<section class="page-break">
+    <div class="role-head">
+        <p class="role-no">Peran 01 · Materi acuan P1–P3</p>
+        <h2>Ketua / Integrator</h2>
+        <div class="facts">
+            <div><span class="k">Tanggung jawab</span><span class="v">Proyek Laravel, layout Blade, navbar partial, gabung kode semua anggota, laptop demo</span></div>
+            <div><span class="k">File dipegang</span><span class="v">routes/web.php, bootstrap/app.php, layouts/app.blade.php, partials/navbar.blade.php, public/css/app.css</span></div>
+            <div><span class="k">Materi</span><span class="v">P1 routing &amp; MVC, P2 named route, P3 Blade layout &amp; partial</span></div>
+        </div>
+    </div>
+
+    <h3>Yang harus dipahami dulu</h3>
+    <ul>
+        <li>Semua halaman lewat controller, tidak ada closure di <code class="inline">routes/web.php</code>; setiap route punya <code class="inline">name()</code> dan view memakai <code class="inline">route('nama')</code>.</li>
+        <li>Layout utama berisi <code class="inline">@yield('content')</code>; navbar dipisah ke partial dan dipanggil <code class="inline">@include('partials.navbar')</code>.</li>
+        <li>Form yang dipakai ulang (create + edit) memakai <code class="inline">_form.blade.php</code>.</li>
+    </ul>
+
+    <h3>Langkah membangun</h3>
+    <div class="step"><span class="n">01</span><div class="body">
+        <p><strong>Buat proyek Laravel 12</strong> di folder kerja, lalu siapkan database MySQL dan file <code class="inline">.env</code>.</p>
+    </div></div>
+<pre><span class="c"># dari terminal Windows / Laragon</span>
+composer create-project laravel/laravel:^12.0 jelajah-negara
+cd jelajah-negara
+cp .env.example .env
+php artisan key:generate
+<span class="c"># isi DB_DATABASE=jelajah_negara, DB_USERNAME=root, DB_PASSWORD= (kosong)</span></pre>
+
+    <div class="step"><span class="n">02</span><div class="body">
+        <p><strong>Daftarkan route API</strong> di <code class="inline">bootstrap/app.php</code>, sekaligus alias middleware <code class="inline">role</code>. Tanpa <code class="inline">api:</code>, file <code class="inline">routes/api.php</code> tidak terbaca dan <code class="inline">/api/negara</code> jadi 404.</p>
+    </div></div>
+<pre><span class="file-tag">bootstrap/app.php</span>
+return Application::configure(basePath: dirname(__DIR__))
+    -&gt;withRouting(
+        web: __DIR__.'/../routes/web.php',
+        api: __DIR__.'/../routes/api.php',
+        commands: __DIR__.'/../routes/console.php',
+        health: '/up',
+    )
+    -&gt;withMiddleware(function (Middleware $middleware): void {
+        $middleware-&gt;redirectUsersTo('/dashboard');
+        $middleware-&gt;alias([
+            'role' =&gt; \App\Http\Middleware\CheckRole::class,
+        ]);
+    })</pre>
+
+    <div class="step"><span class="n">03</span><div class="body">
+        <p><strong>Susun <code class="inline">routes/web.php</code></strong>: route guest, route auth, resource route, dan route admin dengan middleware role. Semua halaman data berada di dalam grup <code class="inline">auth</code>.</p>
+    </div></div>
+<pre><span class="file-tag">routes/web.php (potongan)</span>
+Route::redirect('/', '/dashboard');
+
+Route::middleware('guest')-&gt;group(function () {
+    Route::get('/login', [AuthController::class, 'showLogin'])-&gt;name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+    Route::get('/register', [AuthController::class, 'showRegister'])-&gt;name('register');
+    Route::post('/register', [AuthController::class, 'register']);
+});
+
+Route::middleware('auth')-&gt;group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])-&gt;name('logout');
+    Route::get('/dashboard', [DashboardController::class, 'index'])-&gt;name('dashboard');
+
+    Route::resource('daftar', DaftarController::class);
+    Route::get('/cari', [NegaraController::class, 'cari'])-&gt;name('negara.cari');
+    Route::post('/negara', [NegaraController::class, 'simpan'])-&gt;name('negara.simpan');
+    Route::resource('negara', NegaraController::class)-&gt;only(['index', 'edit', 'update', 'destroy']);
+    Route::resource('kunjungan', KunjunganController::class)-&gt;except('show');
+
+    Route::middleware('role:admin')-&gt;group(function () {
+        Route::get('/admin/pengguna', [AdminController::class, 'pengguna'])-&gt;name('admin.pengguna');
+    });
+});</pre>
+
+    <div class="step"><span class="n">04</span><div class="body">
+        <p><strong>Buat layout utama</strong> <code class="inline">resources/views/layouts/app.blade.php</code>: tempat <code class="inline">@yield('content')</code>, pesan flash, daftar error validasi, navbar partial, footer, dan link CSS.</p>
+    </div></div>
+<pre><span class="file-tag">resources/views/layouts/app.blade.php (potongan)</span>
+&lt;header class="site-header"&gt;
+    &lt;div class="container"&gt;
+        @include('partials.navbar')
+    &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main class="container"&gt;
+    @if (session('success'))
+        &lt;p class="banner banner-success"&gt;{{ session('success') }}&lt;/p&gt;
+    @endif
+    @if ($errors-&gt;any())
+        &lt;div class="banner banner-error"&gt;
+            &lt;ul&gt;@foreach ($errors-&gt;all() as $pesan) &lt;li&gt;{{ $pesan }}&lt;/li&gt; @endforeach&lt;/ul&gt;
+        &lt;/div&gt;
+    @endif
+
+    @yield('content')
+&lt;/main&gt;</pre>
+
+    <div class="step"><span class="n">05</span><div class="body">
+        <p><strong>Buat navbar partial</strong>. Menu aktif memakai <code class="inline">request()-&gt;routeIs(...)</code>, dan menu khusus admin dicek dengan <code class="inline">auth()-&gt;user()-&gt;isAdmin()</code>.</p>
+    </div></div>
+<pre><span class="file-tag">resources/views/partials/navbar.blade.php (potongan)</span>
+&lt;a href="{{ route('daftar.index') }}"
+   class="{{ request()-&gt;routeIs('daftar.*') ? 'active' : '' }}"&gt;Daftar&lt;/a&gt;
+@if (auth()-&gt;user()-&gt;isAdmin())
+    &lt;a href="{{ route('admin.pengguna') }}"&gt;Pengguna&lt;/a&gt;
+@endif
+&lt;form action="{{ route('logout') }}" method="POST"&gt; @csrf
+    &lt;button type="submit" class="link-button"&gt;Logout&lt;/button&gt;
+&lt;/form&gt;</pre>
+
+    <div class="step"><span class="n">06</span><div class="body">
+        <p><strong>Gabung kode anggota</strong>: minta tiap anggota bekerja di file yang berbeda, lalu cek dengan <code class="inline">php artisan route:list</code> dan buka semua halaman. Jangan menimpa file milik anggota lain.</p>
+    </div></div>
+
+    <h3>Cara verifikasi</h3>
+<ul class="check-list">
+        <li><code class="inline">php artisan route:list</code> — semua route punya name, tidak ada closure.</li>
+        <li><code class="inline">php artisan migrate:fresh --seed</code> jalan bersih.</li>
+        <li>Klik seluruh menu: Dashboard, Daftar, Cari Negara, Tersimpan, Kunjungan, Pengguna (admin).</li>
+        <li>Buka <code class="inline">/api/negara</code> di browser → JSON tampil.</li>
+    </ul>
+
+    <div class="qa">
+        <h4>Siap ditanya</h4>
+        <p><span class="q">Kenapa tidak ada closure di routes?</span> <span class="a">Aturan tugas: semua halaman lewat controller supaya logika tidak menumpuk di route; named route dipakai di view lewat <code class="inline">route()</code>.</span></p>
+        <p><span class="q">Apa fungsi <code class="inline">api: routes/api.php</code>?</span> <span class="a">Mendaftarkan route API dengan prefix <code class="inline">/api</code> dan middleware API, tanpa session web. Kalau tidak didaftarkan, endpoint JSON 404.</span></p>
+        <p><span class="q">Kapan <code class="inline">@yield</code> dipakai, kapan <code class="inline">@include</code>?</span> <span class="a"><code class="inline">@yield</code> untuk isi halaman anak yang berbeda-beda; <code class="inline">@include</code> untuk potongan tetap yang dipakai berulang seperti navbar dan <code class="inline">_form</code>.</span></p>
+    </div>
+</section>
+
+<!-- ============ PERAN 2: DATABASE ============ -->
+<section class="page-break">
+    <div class="role-head">
+        <p class="role-no">Peran 02 · Materi acuan P4–P5</p>
+        <h2>Database</h2>
+        <div class="facts">
+            <div><span class="k">Tanggung jawab</span><span class="v">ERD, migration, Model, relasi Eloquent, seeder data contoh &amp; akun uji tiap role</span></div>
+            <div><span class="k">File dipegang</span><span class="v">database/migrations/*, app/Models/*, database/seeders/*</span></div>
+            <div><span class="k">Materi</span><span class="v">P4 migration &amp; seeder, P5 Model &amp; relasi</span></div>
+        </div>
+    </div>
+
+    <h3>Desain tabel (konvensi Bahasa Indonesia tunggal)</h3>
+    <table>
+        <tr><th style="width:18%">Tabel</th><th>Kolom penting</th><th style="width:28%">Relasi</th></tr>
+        <tr><td class="mono">users</td><td>id, name, email, password, <strong>role</strong> (admin/user)</td><td class="mono">User hasMany Daftar</td></tr>
+        <tr><td class="mono">daftar</td><td>id, user_id, nama_daftar, deskripsi</td><td class="mono">Daftar belongsTo User, hasMany Negara</td></tr>
+        <tr><td class="mono">negara</td><td>id, daftar_id, kode, nama, ibu_kota, bendera, region, populasi, mata_uang, status, catatan, foto</td><td class="mono">Negara belongsTo Daftar, hasMany Kunjungan</td></tr>
+        <tr><td class="mono">kunjungan</td><td>id, negara_id, tanggal, rating, catatan</td><td class="mono">Kunjungan belongsTo Negara</td></tr>
+    </table>
+
+    <h3>Langkah membangun</h3>
+    <div class="step"><span class="n">01</span><div class="body">
+        <p><strong>Buat migration</strong>. Karena nama tabel tidak mengikuti konvensi plural Inggris, tulis nama tabel eksplisit di <code class="inline">Schema::create</code>; foreign key pakai <code class="inline">constrained('nama_tabel')</code>.</p>
+    </div></div>
+<pre><span class="file-tag">database/migrations/2026_12_15_000002_create_daftar_table.php</span>
+Schema::create('daftar', function (Blueprint $table) {
+    $table-&gt;id();
+    $table-&gt;foreignId('user_id')-&gt;constrained('users')-&gt;cascadeOnDelete();
+    $table-&gt;string('nama_daftar', 100);
+    $table-&gt;text('deskripsi')-&gt;nullable();
+    $table-&gt;timestamps();
+});</pre>
+    <p class="small">Migration <code class="inline">negara</code> memakai <code class="inline">foreignId('daftar_id')-&gt;constrained('daftar')</code>; migration <code class="inline">kunjungan</code> memakai <code class="inline">foreignId('negara_id')-&gt;constrained('negara')</code>. Kolom <code class="inline">role</code> ditambahkan lewat migration terpisah <code class="inline">add_role_to_users_table</code>.</p>
+
+    <div class="step"><span class="n">02</span><div class="body">
+        <p><strong>Buat Model + relasi</strong>. Setiap model menulis <code class="inline">protected $table</code> karena nama tabel Bahasa Indonesia, dan <code class="inline">protected $fillable</code> supaya mass assignment aman.</p>
+    </div></div>
+<pre><span class="file-tag">app/Models/Daftar.php</span>
+class Daftar extends Model
+{
+    protected $table = 'daftar';
+    protected $fillable = ['user_id', 'nama_daftar', 'deskripsi'];
+
+    public function user()    { return $this-&gt;belongsTo(User::class); }
+    public function negara()  { return $this-&gt;hasMany(Negara::class); }
+}</pre>
+<pre><span class="file-tag">app/Models/User.php (potongan)</span>
+public function isAdmin(): bool
+{
+    return $this-&gt;role === 'admin';
+}
+
+public function daftar()
+{
+    return $this-&gt;hasMany(Daftar::class);
+}</pre>
+
+    <div class="step"><span class="n">03</span><div class="body">
+        <p><strong>Buat seeder</strong>. <code class="inline">UserSeeder</code> membuat akun admin dan user; <code class="inline">DataContohSeeder</code> membuat daftar, negara, dan kunjungan contoh. Pakai <code class="inline">firstOrCreate</code> supaya seeder aman dijalankan ulang.</p>
+    </div></div>
+<pre><span class="file-tag">database/seeders/UserSeeder.php (potongan)</span>
+$admin = User::firstOrCreate(
+    ['email' =&gt; 'admin@jelajah.test'],
+    ['name' =&gt; 'Admin Jelajah', 'password' =&gt; Hash::make('password')]
+);
+$admin-&gt;forceFill(['role' =&gt; 'admin'])-&gt;save();
+
+$user = User::firstOrCreate(
+    ['email' =&gt; 'user@jelajah.test'],
+    ['name' =&gt; 'Budi Traveller', 'password' =&gt; Hash::make('password')]
+);
+$user-&gt;forceFill(['role' =&gt; 'user'])-&gt;save();</pre>
+    <p class="small"><code class="inline">role</code> diisi lewat <code class="inline">forceFill()</code> karena tidak masuk <code class="inline">$fillable</code> — tujuannya mencegah user biasa mengubah role sendiri lewat mass assignment.</p>
+
+    <div class="step"><span class="n">04</span><div class="body">
+        <p><strong>Daftarkan seeder</strong> di <code class="inline">DatabaseSeeder</code>, lalu jalankan.</p>
+    </div></div>
+<pre>$this-&gt;call([UserSeeder::class, DataContohSeeder::class]);
+
+php artisan migrate:fresh --seed
+php artisan db:seed --class=DataContohSeeder   <span class="c"># jalankan ulang satu seeder</span></pre>
+
+    <h3>Cara verifikasi</h3>
+    <ul class="check-list">
+        <li><code class="inline">php artisan migrate:fresh --seed</code> selesai tanpa error.</li>
+        <li>Di MySQL: 4 tabel utama + 3 foreign key (<code class="inline">daftar.user_id</code>, <code class="inline">negara.daftar_id</code>, <code class="inline">kunjungan.negara_id</code>).</li>
+        <li>Login <code class="inline">admin@jelajah.test</code> / <code class="inline">user@jelajah.test</code> password <code class="inline">password</code> berhasil, role tampil di navbar.</li>
+        <li>Data contoh tampil di halaman Daftar dan Kunjungan.</li>
+    </ul>
+
+    <div class="qa">
+        <h4>Siap ditanya</h4>
+        <p><span class="q">Kenapa <code class="inline">protected $table</code> ditulis manual?</span> <span class="a">Laravel menebak nama tabel dari nama model dalam bentuk plural Inggris. Tabel kita Bahasa Indonesia tunggal (<code class="inline">daftar</code>, <code class="inline">negara</code>, <code class="inline">kunjungan</code>), jadi harus ditulis eksplisit.</span></p>
+        <p><span class="q">Apa beda <code class="inline">hasMany</code> dan <code class="inline">belongsTo</code>?</span> <span class="a"><code class="inline">hasMany</code> dipakai di sisi “satu” (satu daftar punya banyak negara); <code class="inline">belongsTo</code> dipakai di sisi “banyak” (satu negara milik satu daftar), dan foreign key ada di tabel sisi belongsTo.</span></p>
+        <p><span class="q">Kenapa pakai <code class="inline">with()</code>?</span> <span class="a">Mengambil relasi sekaligus dalam satu query tambahan, bukan satu query per baris. Tanpa <code class="inline">with()</code> terjadi N+1 query dan halaman melambat.</span></p>
+    </div>
+</section>
+
+<!-- ============ PERAN 3: INTEGRASI API ============ -->
+<section class="page-break">
+    <div class="role-head">
+        <p class="role-no">Peran 03 · Materi acuan P13</p>
+        <h2>Integrasi API</h2>
+        <div class="facts">
+            <div><span class="k">Tanggung jawab</span><span class="v">Service Guzzle, konfigurasi .env, halaman pencarian, alur simpan API ke database, penanganan gagal</span></div>
+            <div><span class="k">File dipegang</span><span class="v">app/Services/CountryService.php, config/services.php, NegaraController@cari &amp; @simpan, views/negara/cari.blade.php</span></div>
+            <div><span class="k">Materi</span><span class="v">P13 konsumsi API publik + Tutorial Guzzle</span></div>
+        </div>
+    </div>
+
+    <div class="callout warn">
+        <span class="t">Penting — REST Countries sudah berubah</span>
+        <p>Endpoint lama <code class="inline">restcountries.com/v3.1</code> sudah dimatikan (mengembalikan 301/error deprecated).
+        Proyek memakai <strong>v5</strong> di <code class="inline">https://api.restcountries.com/countries/v5/</code> dan wajib API key gratis
+        (daftar di <code class="inline">restcountries.com/sign-up</code>). Key disimpan di <code class="inline">.env</code>, tidak ditulis di kode dan tidak dibagikan ke chat.</p>
+    </div>
+
+    <h3>Langkah membangun</h3>
+    <div class="step"><span class="n">01</span><div class="body">
+        <p><strong>Simpan alamat API dan key di <code class="inline">.env</code></strong>, lalu baca lewat <code class="inline">config/services.php</code>. Kode tidak boleh memanggil <code class="inline">env()</code> langsung di Service.</p>
+    </div></div>
+<pre><span class="file-tag">.env</span>
+RESTCOUNTRIES_URL=https://api.restcountries.com/
+RESTCOUNTRIES_KEY=isi_api_key_gratis_anda
+
+<span class="file-tag" style="margin-top:8px">config/services.php</span>
+'restcountries' =&gt; [
+    'url' =&gt; env('RESTCOUNTRIES_URL'),
+    'key' =&gt; env('RESTCOUNTRIES_KEY'),
+],</pre>
+
+    <div class="step"><span class="n">02</span><div class="body">
+        <p><strong>Buat Service class</strong>. Semua urusan HTTP ada di sini: <code class="inline">base_uri</code>, header Authorization, timeout, <code class="inline">try/catch GuzzleException</code>, dan cache. Controller cukup memanggil <code class="inline">$country-&gt;cari(...)</code>.</p>
+    </div></div>
+<pre><span class="file-tag">app/Services/CountryService.php (inti)</span>
+public function __construct()
+{
+    $this-&gt;client = new Client([
+        'base_uri' =&gt; config('services.restcountries.url'),
+        'timeout'  =&gt; 8,
+        'headers'  =&gt; [
+            'Authorization' =&gt; 'Bearer ' . config('services.restcountries.key'),
+            'Accept'        =&gt; 'application/json',
+        ],
+    ]);
+}
+
+public function cari(string $kata): ?array
+{
+    return Cache::remember('negara-cari:' . md5(strtolower($kata)), 600,
+        function () use ($kata) {
+            try {
+                $res = $this-&gt;client-&gt;get('countries/v5', ['query' =&gt; [
+                    'q' =&gt; $kata, 'limit' =&gt; 10,
+                    'response_fields' =&gt; 'names.common,codes.alpha_3,capitals,flag,region,population,currencies',
+                ]]);
+            } catch (GuzzleException $e) {
+                return null;   <span class="c">// API mati / timeout / 4xx-5xx</span>
+            }
+            $data = json_decode($res-&gt;getBody(), true);
+            return array_map([$this, 'rapikan'], $data['data']['objects'] ?? []);
+        });
+}</pre>
+    <p class="small">Kembalian sengaja dibedakan: <code class="inline">null</code> = API gagal dihubungi, <code class="inline">[]</code> = API berhasil tapi negara tidak ditemukan. <code class="inline">rapikan()</code> menyeragamkan bentuk JSON v5 (<code class="inline">names.common</code>, <code class="inline">codes.alpha_3</code>, <code class="inline">capitals[0].name</code>, <code class="inline">flag.url_png</code>, <code class="inline">currencies[0]</code>) menjadi array siap simpan.</p>
+
+    <div class="step"><span class="n">03</span><div class="body">
+        <p><strong>Buat halaman cari</strong> <code class="inline">NegaraController@cari</code>: kalau API gagal, kembali dengan flash error yang ramah; kalau sukses, kirim hasil ke view.</p>
+    </div></div>
+<pre><span class="file-tag">app/Http/Controllers/NegaraController.php (cari)</span>
+public function cari(Request $request, CountryService $country)
+{
+    $hasil = null;
+    $daftars = Daftar::where('user_id', auth()-&gt;id())-&gt;get();
+
+    if ($request-&gt;filled('q')) {
+        $hasil = $country-&gt;cari($request-&gt;q);
+
+        if ($hasil === null) {
+            return back()-&gt;with('error', 'REST Countries sedang tidak bisa dihubungi. Coba lagi nanti.');
+        }
+    }
+
+    return view('negara.cari', compact('hasil', 'daftars'));
+}</pre>
+
+    <div class="step"><span class="n">04</span><div class="body">
+        <p><strong>Alur API → database: <code class="inline">simpan()</code></strong>. Jangan percaya data dari form; validasi dulu, cek Gate, ambil ulang detail dari API berdasarkan kode, cek duplikat, baru simpan ke tabel <code class="inline">negara</code>.</p>
+    </div></div>
+<pre><span class="file-tag">app/Http/Controllers/NegaraController.php (simpan)</span>
+$data = $request-&gt;validate([
+    'daftar_id' =&gt; 'required|exists:daftar,id',
+    'kode'      =&gt; 'required|string|size:3',
+], [
+    'daftar_id.required' =&gt; 'Pilih daftar perjalanan dulu.',
+    'kode.size'          =&gt; 'Kode negara harus 3 huruf.',
+]);
+
+$daftar = Daftar::findOrFail($data['daftar_id']);
+Gate::authorize('kelola-daftar', $daftar);
+
+$api = $country-&gt;detail($data['kode']);
+if (! $api) {
+    return back()-&gt;with('error', 'Negara tidak ditemukan di REST Countries.');
+}
+
+if ($daftar-&gt;negara()-&gt;where('kode', $api['kode'])-&gt;exists()) {
+    return back()-&gt;with('error', 'Negara ' . $api['nama'] . ' sudah ada di daftar ini.');
+}
+
+$daftar-&gt;negara()-&gt;create([
+    'kode' =&gt; $api['kode'], 'nama' =&gt; $api['nama'],
+    'ibu_kota' =&gt; $api['ibu_kota'], 'bendera' =&gt; $api['bendera'],
+    'region' =&gt; $api['region'], 'populasi' =&gt; $api['populasi'],
+    'mata_uang' =&gt; $api['mata_uang'],
+]);</pre>
+
+    <div class="step"><span class="n">05</span><div class="body">
+        <p><strong>Detail negara</strong> memakai endpoint kode alpha-3: <code class="inline">countries/v5/codes.alpha_3/{kode}</code>. Perhatikan <code class="inline">base_uri</code> diakhiri <code class="inline">/</code> dan path endpoint tidak diawali <code class="inline">/</code>.</p>
+    </div></div>
+<pre>public function detail(string $kode): ?array
+{
+    try {
+        $res = $this-&gt;client-&gt;get('countries/v5/codes.alpha_3/' . $kode, [
+            'query' =&gt; ['response_fields' =&gt; 'names.common,codes.alpha_3,capitals,flag,region,population,currencies'],
+        ]);
+    } catch (GuzzleException $e) {
+        return null;
+    }
+
+    $negara = json_decode($res-&gt;getBody(), true)['data']['objects'][0] ?? null;
+
+    return $negara ? $this-&gt;rapikan($negara) : null;
+}</pre>
+
+    <h3>Cara verifikasi</h3>
+    <ul class="check-list">
+        <li>Login, buka <strong>Cari Negara</strong>, cari <code class="inline">japan</code> → muncul Japan (JPN) dengan bendera, ibu kota, populasi, mata uang.</li>
+        <li>Pilih daftar lalu klik <strong>Simpan</strong> → muncul flash sukses dan negara ada di halaman daftar.</li>
+        <li>Simpan negara yang sama lagi → muncul pesan “sudah ada di daftar ini”.</li>
+        <li>Matikan internet / pakai key salah → muncul pesan ramah, bukan halaman error Laravel.</li>
+        <li>Panggil pencarian yang sama dua kali → hasil kedua dari cache (10 menit), bukan request baru.</li>
+    </ul>
+
+    <div class="qa">
+        <h4>Siap ditanya</h4>
+        <p><span class="q">Kenapa base URL ditulis <code class="inline">https://api.restcountries.com/</code> dan endpoint <code class="inline">countries/v5</code>?</span> <span class="a">Guzzle menggabungkan <code class="inline">base_uri</code> dengan path. Kalau path diawali <code class="inline">/</code>, bagian path base dibuang. Versi v5 juga menolak trailing slash di akhir path (<code class="inline">/v5/?q=</code> → 404), jadi base diakhiri <code class="inline">/</code> dan endpoint ditulis tanpa <code class="inline">/</code> di depan.</span></p>
+        <p><span class="q">Kenapa ada <code class="inline">timeout</code>?</span> <span class="a">Supaya halaman tidak menggantung lama kalau API publik lambat atau mati. Timeout 8 detik lalu masuk <code class="inline">catch</code> dan tampil pesan ramah.</span></p>
+        <p><span class="q">Kenapa <code class="inline">simpan()</code> memanggil API lagi?</span> <span class="a">Data dari form hanya kode negara; detail lengkap diambil ulang dari API agar data yang masuk database valid dan tidak bisa dipalsukan lewat form.</span></p>
+        <p><span class="q">Kenapa pakai cache?</span> <span class="a">Mengurangi panggilan API berulang untuk kata kunci yang sama (bonus +3, dan wajib kalau memakai API dengan rate limit ketat).</span></p>
+    </div>
+</section>
+
+<!-- ============ PERAN 4: CRUD ============ -->
+<section class="page-break">
+    <div class="role-head">
+        <p class="role-no">Peran 04 · Materi acuan P6–P7</p>
+        <h2>CRUD &amp; Validasi</h2>
+        <div class="facts">
+            <div><span class="k">Tanggung jawab</span><span class="v">CRUD daftar, negara, kunjungan; validasi pesan Bahasa Indonesia; flash; old(); konfirmasi hapus</span></div>
+            <div><span class="k">File dipegang</span><span class="v">DaftarController, NegaraController, KunjunganController + view masing-masing + _form.blade.php</span></div>
+            <div><span class="k">Materi</span><span class="v">P6 CRUD, P7 validasi &amp; pesan error</span></div>
+        </div>
+    </div>
+
+    <h3>Langkah membangun</h3>
+    <div class="step"><span class="n">01</span><div class="body">
+        <p><strong>Daftar resource route</strong> (sudah di bab Ketua), lalu buat controller dengan method resource: <code class="inline">index, create, store, edit, update, destroy</code> (plus <code class="inline">show</code> untuk daftar).</p>
+    </div></div>
+    <div class="step"><span class="n">02</span><div class="body">
+        <p><strong>Validasi selalu di controller</strong>, dengan aturan dan pesan Bahasa Indonesia. Ambil hasilnya ke array <code class="inline">$data</code> lalu simpan — jangan <code class="inline">$request-&gt;all()</code>.</p>
+    </div></div>
+<pre><span class="file-tag">app/Http/Controllers/DaftarController.php (store)</span>
+$data = $request-&gt;validate([
+    'nama_daftar' =&gt; 'required|string|max:100',
+    'deskripsi'   =&gt; 'nullable|string',
+], [
+    'nama_daftar.required' =&gt; 'Nama daftar wajib diisi.',
+    'nama_daftar.max'      =&gt; 'Nama daftar maksimal 100 karakter.',
+]);
+
+$data['user_id'] = auth()-&gt;id();
+
+Daftar::create($data);
+
+return redirect()-&gt;route('daftar.index')
+    -&gt;with('success', 'Daftar perjalanan berhasil dibuat.');</pre>
+
+    <div class="step"><span class="n">03</span><div class="body">
+        <p><strong>Form dipakai ulang</strong>: satu partial <code class="inline">_form.blade.php</code> untuk create dan edit. Semua input memakai <code class="inline">old()</code> supaya isian tidak hilang saat validasi gagal.</p>
+    </div></div>
+<pre><span class="file-tag">resources/views/daftar/_form.blade.php</span>
+&lt;div class="field"&gt;
+    &lt;label for="nama_daftar"&gt;Nama Daftar&lt;/label&gt;
+    &lt;input type="text" id="nama_daftar" name="nama_daftar"
+           value="{{ old('nama_daftar', $daftar-&gt;nama_daftar ?? '') }}"&gt;
+&lt;/div&gt;
+&lt;div class="field"&gt;
+    &lt;label for="deskripsi"&gt;Deskripsi&lt;/label&gt;
+    &lt;textarea id="deskripsi" name="deskripsi"&gt;{{ old('deskripsi', $daftar-&gt;deskripsi ?? '') }}&lt;/textarea&gt;
+&lt;/div&gt;</pre>
+<pre><span class="file-tag">resources/views/daftar/edit.blade.php</span>
+&lt;form action="{{ route('daftar.update', $daftar) }}" method="POST"&gt;
+    @csrf
+    @method('PUT')
+    @include('daftar._form')
+    &lt;button type="submit"&gt;Simpan Perubahan&lt;/button&gt;
+&lt;/form&gt;</pre>
+
+    <div class="step"><span class="n">04</span><div class="body">
+        <p><strong>Konfirmasi sebelum hapus</strong> pakai <code class="inline">onsubmit="return confirm(...)"</code> di form DELETE, dan tampilkan flash setelah aksi.</p>
+    </div></div>
+<pre>&lt;form action="{{ route('daftar.destroy', $item) }}" method="POST"
+      onsubmit="return confirm('Yakin hapus daftar ini? Semua negara di dalamnya ikut terhapus.')"&gt;
+    @csrf
+    @method('DELETE')
+    &lt;button type="submit" class="btn btn-sm btn-danger"&gt;Hapus&lt;/button&gt;
+&lt;/form&gt;</pre>
+
+    <div class="step"><span class="n">05</span><div class="body">
+        <p><strong>Tiga entitas CRUD</strong>:</p>
+        <ul>
+            <li><strong>Daftar</strong> — CRUD lengkap (index, create, store, show, edit, update, destroy).</li>
+            <li><strong>Negara</strong> — create/store lewat alur “Cari &amp; Simpan” dari API; index, edit, update, destroy lewat <code class="inline">NegaraController</code>.</li>
+            <li><strong>Kunjungan</strong> — CRUD lengkap dengan pilihan negara milik user, tanggal, rating 1–5, catatan.</li>
+        </ul>
+    </div></div>
+<pre><span class="file-tag">resources/views/kunjungan/_form.blade.php (potongan)</span>
+&lt;select name="negara_id"&gt;
+    @foreach ($negaras as $n)
+        &lt;option value="{{ $n-&gt;id }}" @selected($n-&gt;id == old('negara_id', $kunjungan-&gt;negara_id ?? null))&gt;
+            {{ $n-&gt;nama }}
+        &lt;/option&gt;
+    @endforeach
+&lt;/select&gt;</pre>
+
+    <h3>Cara verifikasi</h3>
+    <ul class="check-list">
+        <li>Submit form kosong → pesan Bahasa Indonesia muncul di atas halaman, bukan halaman error.</li>
+        <li>Isi nama daftar &gt; 100 karakter → pesan “Nama daftar maksimal 100 karakter.”</li>
+        <li>Rating kunjungan 0 atau 6 → ditolak validasi.</li>
+        <li>Setelah simpan/edit/hapus → flash sukses tampil dan data berubah di tabel.</li>
+        <li>Klik Hapus → browser minta konfirmasi dulu.</li>
+    </ul>
+
+    <div class="qa">
+        <h4>Siap ditanya</h4>
+        <p><span class="q">Kenapa pakai <code class="inline">$request-&gt;validate()</code> dan bukan <code class="inline">$request-&gt;all()</code>?</span> <span class="a">Validasi mengembalikan hanya field yang lolos aturan, sekaligus mencegah field liar ikut tersimpan. <code class="inline">$request-&gt;all()</code> membuka celah mass assignment.</span></p>
+        <p><span class="q">Kenapa edit butuh <code class="inline">@method('PUT')</code>?</span> <span class="a">Form HTML hanya mendukung GET/POST. Laravel memakai method spoofing supaya request POST dikenali sebagai PUT agar cocok dengan route <code class="inline">update</code>.</span></p>
+        <p><span class="q">Apa fungsi <code class="inline">old()</code>?</span> <span class="a">Mengembalikan input terakhir saat validasi gagal, sehingga pengguna tidak perlu mengetik ulang; kalau kosong, fallback ke nilai data yang sedang diedit.</span></p>
+    </div>
+</section>
+
+<!-- ============ PERAN 5: KEAMANAN ============ -->
+<section class="page-break">
+    <div class="role-head">
+        <p class="role-no">Peran 05 · Materi acuan P9–P10</p>
+        <h2>Keamanan</h2>
+        <div class="facts">
+            <div><span class="k">Tanggung jawab</span><span class="v">Login, register, logout, role, middleware, Gate, halaman 403</span></div>
+            <div><span class="k">File dipegang</span><span class="v">AuthController, CheckRole, AppServiceProvider, migration role, views/auth/*, views/errors/403</span></div>
+            <div><span class="k">Materi</span><span class="v">P9 autentikasi, P10 otorisasi</span></div>
+        </div>
+    </div>
+
+    <h3>Langkah membangun</h3>
+    <div class="step"><span class="n">01</span><div class="body">
+        <p><strong>Auth manual</strong>: login memakai <code class="inline">Auth::attempt()</code>, regenerate session, logout invalidate session + token.</p>
+    </div></div>
+<pre><span class="file-tag">app/Http/Controllers/AuthController.php (login &amp; logout)</span>
+if (Auth::attempt($credentials)) {
+    $request-&gt;session()-&gt;regenerate();
+    return redirect()-&gt;intended(route('dashboard'));
+}
+
+return back()-&gt;withErrors(['email' =&gt; 'Email atau password salah.'])
+    -&gt;onlyInput('email');
+
+<span class="c">// logout</span>
+Auth::logout();
+$request-&gt;session()-&gt;invalidate();
+$request-&gt;session()-&gt;regenerateToken();
+return redirect()-&gt;route('login')-&gt;with('success', 'Anda sudah logout.');</pre>
+    <p class="small">Register memvalidasi <code class="inline">name</code>, <code class="inline">email</code> unik, dan <code class="inline">password</code> minimal 8 + <code class="inline">confirmed</code>, lalu menyimpan password dengan <code class="inline">Hash::make()</code> dan login otomatis.</p>
+
+    <div class="step"><span class="n">02</span><div class="body">
+        <p><strong>Role</strong>: migration menambah kolom <code class="inline">role</code> default <code class="inline">user</code>, lalu model User punya helper <code class="inline">isAdmin()</code>.</p>
+    </div></div>
+<pre><span class="file-tag">database/migrations/..._add_role_to_users_table.php</span>
+Schema::table('users', function (Blueprint $table) {
+    $table-&gt;string('role', 20)-&gt;default('user')-&gt;after('password');
+});</pre>
+
+    <div class="step"><span class="n">03</span><div class="body">
+        <p><strong>Middleware role</strong>: satu class <code class="inline">CheckRole</code>, didaftarkan sebagai alias <code class="inline">role</code> di <code class="inline">bootstrap/app.php</code> (bab Ketua), lalu dipakai di route admin.</p>
+    </div></div>
+<pre><span class="file-tag">app/Http/Middleware/CheckRole.php</span>
+public function handle(Request $request, Closure $next, string ...$roles): Response
+{
+    $user = $request-&gt;user();
+
+    if (! $user || ! in_array($user-&gt;role, $roles)) {
+        abort(403, 'Anda tidak punya hak akses ke halaman ini.');
+    }
+
+    return $next($request);
+}</pre>
+<pre><span class="file-tag">routes/web.php</span>
+Route::middleware('role:admin')-&gt;group(function () {
+    Route::get('/admin/pengguna', [AdminController::class, 'pengguna'])
+        -&gt;name('admin.pengguna');
+});</pre>
+
+    <div class="step"><span class="n">04</span><div class="body">
+        <p><strong>Gate untuk kepemilikan data</strong>: user biasa hanya boleh mengubah daftar/negara miliknya; admin boleh semua. Didefinisikan di <code class="inline">AppServiceProvider::boot()</code>, dipanggil di controller dengan <code class="inline">Gate::authorize()</code>.</p>
+    </div></div>
+<pre><span class="file-tag">app/Providers/AppServiceProvider.php</span>
+Gate::define('kelola-daftar', function (User $user, Daftar $daftar) {
+    return $user-&gt;isAdmin() || $user-&gt;id === $daftar-&gt;user_id;
+});
+
+Gate::define('kelola-negara', function (User $user, Negara $negara) {
+    return $user-&gt;isAdmin() || $user-&gt;id === $negara-&gt;daftar-&gt;user_id;
+});</pre>
+<pre><span class="file-tag">NegaraController (dipakai di edit/update/destroy)</span>
+Gate::authorize('kelola-negara', $negara);
+
+<span class="file-tag" style="margin-top:8px">DaftarController</span>
+Gate::authorize('kelola-daftar', $daftar);</pre>
+
+    <div class="step"><span class="n">05</span><div class="body">
+        <p><strong>Halaman 403</strong>: <code class="inline">resources/views/errors/403.blade.php</code> dipakai otomatis oleh Laravel saat <code class="inline">abort(403)</code> atau Gate menolak.</p>
+    </div></div>
+<pre>@extends('layouts.app')
+@section('title', 'Akses Ditolak')
+@section('content')
+    &lt;h1&gt;Akses ditolak&lt;/h1&gt;
+    &lt;p&gt;Halaman ini hanya bisa dibuka oleh pemilik data atau admin.&lt;/p&gt;
+    &lt;a href="{{ route('dashboard') }}" class="btn btn-accent"&gt;Kembali ke Dashboard&lt;/a&gt;
+@endsection</pre>
+
+    <h3>Cara verifikasi</h3>
+    <ul class="check-list">
+        <li>Buka <code class="inline">/dashboard</code> tanpa login → diarahkan ke <code class="inline">/login</code>.</li>
+        <li>Login <code class="inline">user@jelajah.test</code>, buka <code class="inline">/admin/pengguna</code> → 403 “Akses ditolak”.</li>
+        <li>Login user, buka <code class="inline">/negara/&lt;id milik admin&gt;/edit</code> → 403.</li>
+        <li>Login admin, <code class="inline">/admin/pengguna</code> → 200, tampil semua user.</li>
+        <li>Logout → session hilang, tidak bisa kembali ke halaman data lewat tombol Back.</li>
+    </ul>
+
+    <div class="qa">
+        <h4>Siap ditanya</h4>
+        <p><span class="q">Apa beda autentikasi dan otorisasi?</span> <span class="a">Autentikasi = siapa yang login (login, session, password). Otorisasi = apa yang boleh dilakukan (role, middleware, Gate).</span></p>
+        <p><span class="q">Kenapa pakai Gate, bukan cek role langsung di controller?</span> <span class="a">Aturan akses terkumpul di satu tempat, bisa dipakai ulang di banyak controller, dan bisa dipakai di Blade dengan <code class="inline">@can</code>.</span></p>
+        <p><span class="q">Kenapa password di-hash?</span> <span class="a">Database tidak boleh menyimpan password asli; dengan <code class="inline">Hash::make()</code> password tersimpan sebagai hash satu arah, dan <code class="inline">Auth::attempt()</code> mencocokkannya.</span></p>
+    </div>
+</section>
+
+<!-- ============ PERAN 6: FILE & API SENDIRI ============ -->
+<section class="page-break">
+    <div class="role-head">
+        <p class="role-no">Peran 06 · Materi acuan P11–P12</p>
+        <h2>File &amp; API Sendiri</h2>
+        <div class="facts">
+            <div><span class="k">Tanggung jawab</span><span class="v">Upload foto negara, endpoint JSON + API Resource, README</span></div>
+            <div><span class="k">File dipegang</span><span class="v">NegaraController@update, routes/api.php, app/Http/Controllers/Api/NegaraController.php, app/Http/Resources/NegaraResource.php, README.md</span></div>
+            <div><span class="k">Materi</span><span class="v">P11 file &amp; storage, P12 REST API + API Resource</span></div>
+        </div>
+    </div>
+
+    <h3>Bagian A — Upload foto negara</h3>
+    <div class="step"><span class="n">01</span><div class="body">
+        <p><strong>Validasi file</strong> di <code class="inline">NegaraController@update</code>: wajib gambar, format JPG/PNG, maksimal 2 MB, dengan pesan Bahasa Indonesia.</p>
+    </div></div>
+<pre>$data = $request-&gt;validate([
+    'status'  =&gt; 'required|in:rencana,dikunjungi',
+    'catatan' =&gt; 'nullable|string',
+    'foto'    =&gt; 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+], [
+    'foto.image' =&gt; 'Foto harus berupa gambar.',
+    'foto.mimes' =&gt; 'Foto harus berformat JPG atau PNG.',
+    'foto.max'   =&gt; 'Ukuran foto maksimal 2 MB.',
+]);</pre>
+
+    <div class="step"><span class="n">02</span><div class="body">
+        <p><strong>Simpan ke disk <code class="inline">public</code></strong> dan hapus file lama saat diganti. Form wajib <code class="inline">enctype="multipart/form-data"</code>, dan perlu <code class="inline">php artisan storage:link</code> agar bisa diakses lewat <code class="inline">asset('storage/...')</code>.</p>
+    </div></div>
+<pre>if ($request-&gt;hasFile('foto')) {
+    if ($negara-&gt;foto) {
+        Storage::disk('public')-&gt;delete($negara-&gt;foto);   <span class="c">// buang file lama</span>
+    }
+    $data['foto'] = $request-&gt;file('foto')-&gt;store('foto-negara', 'public');
+}
+
+$negara-&gt;update($data);
+
+return redirect()-&gt;route('daftar.show', $negara-&gt;daftar_id)
+    -&gt;with('success', 'Data negara berhasil diperbarui.');</pre>
+<pre><span class="file-tag">resources/views/negara/edit.blade.php</span>
+&lt;form action="{{ route('negara.update', $negara) }}" method="POST"
+      enctype="multipart/form-data"&gt;
+    @csrf
+    @method('PUT')
+    @include('negara._form')
+&lt;/form&gt;</pre>
+
+    <h3>Bagian B — API milik sendiri</h3>
+    <div class="step"><span class="n">03</span><div class="body">
+        <p><strong>Dua endpoint GET</strong> di <code class="inline">routes/api.php</code>: daftar dan detail. Prefix <code class="inline">/api</code> otomatis dari <code class="inline">bootstrap/app.php</code>.</p>
+    </div></div>
+<pre><span class="file-tag">routes/api.php</span>
+use App\Http\Controllers\Api\NegaraController;
+
+Route::get('/negara', [NegaraController::class, 'index']);
+Route::get('/negara/{negara}', [NegaraController::class, 'show']);</pre>
+
+    <div class="step"><span class="n">04</span><div class="body">
+        <p><strong>Controller API</strong> memakai Eloquent + <code class="inline">with()</code>/<code class="inline">withCount()</code>, bukan meneruskan data mentah REST Countries.</p>
+    </div></div>
+<pre><span class="file-tag">app/Http/Controllers/Api/NegaraController.php</span>
+public function index()
+{
+    $negaras = Negara::with('daftar')-&gt;withCount('kunjungan')-&gt;get();
+    return NegaraResource::collection($negaras);
+}
+
+public function show(Negara $negara)
+{
+    $negara-&gt;load('daftar')-&gt;loadCount('kunjungan');
+    return new NegaraResource($negara);
+}</pre>
+    <p class="small">Kalau <code class="inline">{negara}</code> tidak ditemukan, route model binding otomatis mengembalikan <strong>404 JSON</strong> karena <code class="inline">shouldRenderJsonWhen()</code> di <code class="inline">bootstrap/app.php</code> mengecek <code class="inline">api/*</code>.</p>
+
+    <div class="step"><span class="n">05</span><div class="body">
+        <p><strong>API Resource</strong> merapikan bentuk JSON: field penting, URL foto lengkap, nama daftar, dan jumlah kunjungan.</p>
+    </div></div>
+<pre><span class="file-tag">app/Http/Resources/NegaraResource.php</span>
+public function toArray(Request $request): array
+{
+    return [
+        'id' =&gt; $this-&gt;id,
+        'kode' =&gt; $this-&gt;kode,
+        'nama' =&gt; $this-&gt;nama,
+        'ibu_kota' =&gt; $this-&gt;ibu_kota,
+        'bendera' =&gt; $this-&gt;bendera,
+        'region' =&gt; $this-&gt;region,
+        'populasi' =&gt; $this-&gt;populasi,
+        'mata_uang' =&gt; $this-&gt;mata_uang,
+        'status' =&gt; $this-&gt;status,
+        'catatan' =&gt; $this-&gt;catatan,
+        'foto_url' =&gt; $this-&gt;foto ? asset('storage/' . $this-&gt;foto) : null,
+        'daftar' =&gt; $this-&gt;daftar-&gt;nama_daftar,
+        'jumlah_kunjungan' =&gt; $this-&gt;kunjungan_count,
+    ];
+}</pre>
+
+    <h3>Cara verifikasi</h3>
+    <ul class="check-list">
+        <li>Edit negara → upload JPG/PNG → foto tampil di detail daftar.</li>
+        <li>Upload file <code class="inline">.txt</code> → ditolak: “Foto harus berupa gambar.”</li>
+        <li>Upload file &gt; 2 MB → ditolak: “Ukuran foto maksimal 2 MB.”</li>
+        <li>Ganti foto → file lama terhapus dari <code class="inline">storage/app/public/foto-negara/</code>.</li>
+        <li>Buka <code class="inline">http://localhost:8000/api/negara</code> → 200 JSON daftar negara.</li>
+        <li>Buka <code class="inline">http://localhost:8000/api/negara/999</code> → 404 JSON.</li>
+    </ul>
+
+    <div class="qa">
+        <h4>Siap ditanya</h4>
+        <p><span class="q">Kenapa file disimpan di disk <code class="inline">public</code>?</span> <span class="a">Agar bisa diakses browser lewat symlink <code class="inline">public/storage</code>; file upload tidak boleh disimpan di dalam kode yang ikut ter-commit.</span></p>
+        <p><span class="q">Kenapa endpoint API sendiri tidak memanggil REST Countries?</span> <span class="a">Sesuai ketentuan: endpoint <code class="inline">/api/negara</code> mengembalikan data yang sudah tersimpan di database aplikasi, bukan meneruskan data API publik mentah.</span></p>
+        <p><span class="q">Apa fungsi API Resource?</span> <span class="a">Mengatur bentuk response JSON secara konsisten (field terpilih, tipe data, relasi) tanpa mengubah struktur model/database.</span></p>
+    </div>
+</section>
+
+<!-- ============ LAMPIRAN ============ -->
+<section class="page-break">
+    <div class="doc-head">
+        <p class="eyebrow">07 · Lampiran</p>
+        <h2 class="chapter">Checklist, Perintah &amp; Troubleshooting</h2>
+    </div>
+
+    <h3>Checklist fitur wajib → file → cara uji</h3>
+    <table>
+        <tr><th style="width:4%">No</th><th style="width:26%">Fitur</th><th>File kunci</th><th style="width:24%">Uji cepat</th></tr>
+        <tr><td>1</td><td>MVC, named route</td><td class="mono">routes/web.php, semua Controller</td><td>route:list · tidak ada closure</td></tr>
+        <tr><td>2</td><td>Layout + partial</td><td class="mono">layouts/app, partials/navbar, */_form</td><td>create &amp; edit pakai _form sama</td></tr>
+        <tr><td>3</td><td>4 tabel, 3 FK, seeder</td><td class="mono">database/migrations, database/seeders</td><td>migrate:fresh --seed bersih</td></tr>
+        <tr><td>4</td><td>Relasi Eloquent + with()</td><td class="mono">app/Models/*, controller index/show</td><td>halaman daftar &amp; kunjungan tanpa N+1</td></tr>
+        <tr><td>5</td><td>CRUD 3 entitas + validasi</td><td class="mono">Daftar/Negara/KunjunganController</td><td>submit kosong → pesan Indonesia</td></tr>
+        <tr><td>6</td><td>Auth</td><td class="mono">AuthController, routes auth group</td><td>logout lalu buka /dashboard → login</td></tr>
+        <tr><td>7</td><td>Role, middleware, Gate, 403</td><td class="mono">CheckRole, AppServiceProvider, errors/403</td><td>user buka /admin/pengguna → 403</td></tr>
+        <tr><td>8</td><td>Upload file</td><td class="mono">NegaraController@update, storage:link</td><td>file .txt &amp; &gt;2 MB ditolak</td></tr>
+        <tr><td>9</td><td>API sendiri + Resource</td><td class="mono">routes/api.php, Api/NegaraController, NegaraResource</td><td>/api/negara 200 · /999 404 JSON</td></tr>
+        <tr><td>10</td><td>Konsumsi API publik</td><td class="mono">CountryService, config/services.php, .env</td><td>cari japan → tampil; key salah → pesan ramah</td></tr>
+        <tr><td>11</td><td>Alur API → database</td><td class="mono">NegaraController@cari &amp; @simpan</td><td>cari → simpan → muncul di daftar</td></tr>
+        <tr><td>B</td><td>Bonus cache</td><td class="mono">CountryService (Cache::remember)</td><td>pencarian sama 2x → dari cache</td></tr>
+    </table>
+
+    <div class="two-col">
+        <div>
+            <h3>Akun uji</h3>
+            <table>
+                <tr><th>Role</th><th>Email</th><th>Password</th></tr>
+                <tr><td>admin</td><td class="mono">admin@jelajah.test</td><td class="mono">password</td></tr>
+                <tr><td>user</td><td class="mono">user@jelajah.test</td><td class="mono">password</td></tr>
+            </table>
+
+            <h3>Endpoint API sendiri</h3>
+            <table>
+                <tr><th>Method</th><th>URL</th><th>Hasil</th></tr>
+                <tr><td class="mono">GET</td><td class="mono">/api/negara</td><td>200 · list</td></tr>
+                <tr><td class="mono">GET</td><td class="mono">/api/negara/{id}</td><td>200 / 404 JSON</td></tr>
+            </table>
+        </div>
+        <div>
+            <h3>Perintah penting</h3>
+<pre style="font-size:7.8pt">composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+php artisan storage:link
+php artisan serve
+php artisan route:list
+php artisan cache:clear
+php artisan config:clear</pre>
+        </div>
+    </div>
+
+    <h3>Troubleshooting yang benar-benar muncul di proyek</h3>
+    <table>
+        <tr><th style="width:28%">Masalah</th><th>Penyebab &amp; solusi</th></tr>
+        <tr><td>API 301 / deprecated</td><td>REST Countries v3.1 sudah mati. Pakai v5 di <code class="inline">api.restcountries.com/countries/v5</code> + API key gratis.</td></tr>
+        <tr><td>404 <code class="inline">general.route_not_found</code></td><td>URL v5 diakhiri slash (<code class="inline">/v5/?q=...</code>). Set <code class="inline">RESTCOUNTRIES_URL=https://api.restcountries.com/</code> dan panggil endpoint <code class="inline">countries/v5</code>.</td></tr>
+        <tr><td>Detail negara jadi 404 aneh</td><td>Guzzle resolve path relatif terhadap segmen terakhir base URI. Pakai path lengkap <code class="inline">countries/v5/codes.alpha_3/{kode}</code> dengan base berakhiran <code class="inline">/</code>.</td></tr>
+        <tr><td>Key demo hanya keluar Canada</td><td>Key <code class="inline">rc_live_demo</code> memang hanya mengembalikan contoh. Daftar API key gratis dan isi <code class="inline">RESTCOUNTRIES_KEY</code>.</td></tr>
+        <tr><td>Dependency minta PHP ≥ 8.4.1</td><td>Composer menarik Symfony 8 saat create-project. Set <code class="inline">config.platform.php = 8.3.0</code> di composer.json lalu <code class="inline">composer update --with-all-dependencies</code>; sekarang jalan di PHP 8.3 Laragon.</td></tr>
+        <tr><td>Foto tidak tampil</td><td>Belum jalankan <code class="inline">php artisan storage:link</code>, atau form belum <code class="inline">enctype="multipart/form-data"</code>.</td></tr>
+        <tr><td>N+1 query</td><td>Daftar yang menampilkan relasi harus memakai <code class="inline">with('relasi')</code> atau <code class="inline">withCount()</code>; contoh <code class="inline">Kunjungan::with('negara.daftar')</code>.</td></tr>
+        <tr><td>403 padahal sudah login</td><td>Gate membandingkan <code class="inline">user_id</code> pemilik data; pastikan membuka data milik sendiri atau login sebagai admin.</td></tr>
+    </table>
+
+    <div class="callout ok">
+        <span class="t">Persiapan presentasi</span>
+        <p>Sebelum tampil: jalankan <code class="inline">migrate:fresh --seed</code> di laptop demo, siapkan data contoh, cek semua halaman sudah login, dan pastikan setiap anggota bisa menjelaskan file yang dipegangnya.
+        Demo 15 menit langsung dari laptop tanpa slide, lalu tanya jawab 10 menit.</p>
+    </div>
+</section>
+
+</body>
+</html>

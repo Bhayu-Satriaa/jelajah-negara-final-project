@@ -1,0 +1,17 @@
+.git
+.gitignore
+.vercel
+node_modules
+docs
+storage/app/public/*
+storage/logs/*
+storage/framework/views/*
+storage/framework/cache/*
+storage/framework/sessions/*
+tests
+.env
+.env.*
+*.log
+vite.config.js
+package.json
+package-lock.json
