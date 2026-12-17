@@ -6,8 +6,13 @@ use App\Models\Daftar;
 use App\Models\Negara;
 use App\Services\CountryService;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use RuntimeException;
+use Throwable;
 
 class NegaraController extends Controller
 {
@@ -80,6 +85,13 @@ class NegaraController extends Controller
             ->with('success', 'Negara ' . $api['nama'] . ' disimpan ke daftar.');
     }
 
+    public function show(Negara $negara)
+    {
+        Gate::authorize('kelola-negara', $negara);
+
+        return redirect()->route('daftar.show', $negara->daftar_id);
+    }
+
     public function edit(Negara $negara)
     {
         Gate::authorize('kelola-negara', $negara);
@@ -104,11 +116,14 @@ class NegaraController extends Controller
         ]);
 
         if ($request->hasFile('foto')) {
-            if ($negara->foto) {
-                Storage::disk('public')->delete($negara->foto);   // buang file lama dulu
+            try {
+                $fotoBaru = $this->simpanFoto($request->file('foto'));
+            } catch (Throwable $e) {
+                return back()->with('error', 'Foto gagal diunggah ke penyimpanan. Coba lagi.');
             }
 
-            $data['foto'] = $request->file('foto')->store('foto-negara', 'public');
+            $this->hapusFoto($negara->foto);   // buang foto lama
+            $data['foto'] = $fotoBaru;
         }
 
         $negara->update($data);
@@ -120,13 +135,70 @@ class NegaraController extends Controller
     {
         Gate::authorize('kelola-negara', $negara);
 
-        if ($negara->foto) {
-            Storage::disk('public')->delete($negara->foto);
-        }
+        $this->hapusFoto($negara->foto);
 
         $daftar_id = $negara->daftar_id;
         $negara->delete();
 
         return redirect()->route('daftar.show', $daftar_id)->with('success', 'Negara berhasil dihapus dari daftar.');
+    }
+
+    /**
+     * Simpan foto: Vercel Blob bila BLOB_READ_WRITE_TOKEN ada, selain itu disk public lokal.
+     */
+    private function simpanFoto(UploadedFile $file): string
+    {
+        $token = config('services.vercel_blob.token');
+
+        if (! $token) {
+            return $file->store('foto-negara', 'public');
+        }
+
+        $pathname = 'foto-negara/' . Str::random(20) . '.' . strtolower($file->getClientOriginalExtension());
+
+        $res = Http::withToken($token)
+            ->withHeaders([
+                'x-api-version' => '13',
+                'x-vercel-blob-access' => 'public',
+                'x-add-random-suffix' => '1',
+                'x-content-type' => $file->getMimeType(),
+            ])
+            ->withBody(file_get_contents($file->getRealPath()), $file->getMimeType())
+            ->put('https://vercel.com/api/blob/?pathname=' . urlencode($pathname));
+
+        if ($res->failed() || ! $res->json('url')) {
+            throw new RuntimeException('Upload Vercel Blob gagal: HTTP ' . $res->status());
+        }
+
+        return $res->json('url');
+    }
+
+    /**
+     * Hapus foto lama: URL Vercel Blob atau file lokal di disk public.
+     */
+    private function hapusFoto(?string $foto): void
+    {
+        if (! $foto) {
+            return;
+        }
+
+        if (str_starts_with($foto, 'http')) {
+            $token = config('services.vercel_blob.token');
+            if (! $token) {
+                return;
+            }
+
+            try {
+                Http::withToken($token)
+                    ->withHeaders(['x-api-version' => '13'])
+                    ->post('https://vercel.com/api/blob/delete', ['urls' => [$foto]]);
+            } catch (Throwable $e) {
+                // foto baru tetap tersimpan walau penghapusan foto lama gagal
+            }
+
+            return;
+        }
+
+        Storage::disk('public')->delete($foto);
     }
 }

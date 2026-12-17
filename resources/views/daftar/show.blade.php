@@ -65,7 +65,7 @@
             @endif
 
             @if ($item->foto)
-                <img src="{{ asset('storage/' . $item->foto) }}" alt="Foto {{ $item->nama }}" class="country-photo">
+                <img src="{{ $item->foto_url }}" alt="Foto {{ $item->nama }}" class="country-photo">
             @endif
 
             <div class="country-foot">

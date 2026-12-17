@@ -14,6 +14,6 @@
     <input type="file" name="foto" id="foto" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
     <span class="hint">Opsional. Format JPG atau PNG, maksimal 2 MB. Foto lama akan dihapus saat diganti.</span>
     @if (isset($negara) && $negara->foto)
-        <img src="{{ asset('storage/' . $negara->foto) }}" alt="Foto {{ $negara->nama }}" class="preview-photo">
+        <img src="{{ $negara->foto_url }}" alt="Foto {{ $negara->nama }}" class="preview-photo">
     @endif
 </div>

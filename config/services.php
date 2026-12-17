@@ -40,4 +40,8 @@ return [
         'key' => env('RESTCOUNTRIES_KEY'),
     ],
 
+    'vercel_blob' => [
+        'token' => env('BLOB_READ_WRITE_TOKEN'),
+    ],
+
 ];

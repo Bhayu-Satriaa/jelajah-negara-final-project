@@ -22,4 +22,18 @@ class Negara extends Model
     {
         return $this->hasMany(Kunjungan::class);
     }
+
+    /**
+     * URL foto siap pakai: mendukung file lokal (storage/app/public) dan URL Vercel Blob.
+     */
+    public function getFotoUrlAttribute(): ?string
+    {
+        if (! $this->foto) {
+            return null;
+        }
+
+        return str_starts_with($this->foto, 'http')
+            ? $this->foto
+            : asset('storage/' . $this->foto);
+    }
 }

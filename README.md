@@ -84,7 +84,9 @@ Buat database `jelajah_negara` di MySQL/Laragon sebelum `migrate`.
 Catatan Vercel:
 - Vercel menjalankan Laravel lewat `vercel-php` + snapshot SQLite (`database/demo.sqlite`, isi sama dengan seeder).
 - Halaman baca, login, cari negara (API eksternal), dan CRUD berjalan, tetapi **perubahan data di Vercel bersifat sementara** (disimpan di `/tmp` per instance; hilang saat instance dingin/redeploy). Untuk data permanen pakai MySQL publik.
-- Upload foto tidak persisten di Vercel; di lokal (MySQL + `storage:link`) berjalan normal.
+- Upload foto di Vercel memakai **Vercel Blob** (store `jelajah-negara-blob`, env `BLOB_READ_WRITE_TOKEN` otomatis dari Vercel): file tersimpan persisten di Blob, URL-nya disimpan di kolom `negara.foto`, foto lama dihapus dari Blob saat diganti.
+- Catatan: database Vercel tetap snapshot SQLite sementara per instance, jadi referensi foto di database bisa kembali ke snapshot saat instance dingin/redeploy (file fotonya sendiri tetap ada di Blob). Untuk data yang benar-benar permanen di Vercel, pakai MySQL publik (TiDB/Aiven).
+- Di lokal (tanpa env `BLOB_READ_WRITE_TOKEN`), upload tetap memakai disk `public` seperti biasa.
 
 Langkah deploy ulang:
 

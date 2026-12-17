@@ -20,7 +20,7 @@ class NegaraResource extends JsonResource
             'mata_uang' => $this->mata_uang,
             'status' => $this->status,
             'catatan' => $this->catatan,
-            'foto_url' => $this->foto ? asset('storage/' . $this->foto) : null,
+            'foto_url' => $this->foto_url,
             'daftar' => $this->daftar->nama_daftar,
             'jumlah_kunjungan' => $this->kunjungan_count,
         ];

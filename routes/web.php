@@ -25,7 +25,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/cari', [NegaraController::class, 'cari'])->name('negara.cari');
     Route::post('/negara', [NegaraController::class, 'simpan'])->name('negara.simpan');
-    Route::resource('negara', NegaraController::class)->only(['index', 'edit', 'update', 'destroy']);
+    Route::resource('negara', NegaraController::class)->only(['index', 'show', 'edit', 'update', 'destroy']);
 
     Route::resource('kunjungan', KunjunganController::class)->except('show');
 
